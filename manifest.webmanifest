@@ -1,0 +1,10 @@
+{
+  "name": "Meine Tore",
+  "short_name": "Meine Tore",
+  "lang": "de",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#14532d",
+  "theme_color": "#14532d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meine Tore</title>
+<meta name="theme-color" content="#14532d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meine Tore">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f2;--card:#fff;--text:#17201a;--muted:#5d6a61;--line:#dfe5df;--brand:#14532d;--fav:#e6f3e9;--live:#c62828;--z1:#1d6fd1;--z2:#e08a00;--z3:#1a9c8c;--z4:#c62828}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1511;--card:#19211b;--text:#e9efea;--muted:#9daba1;--line:#2b362e;--fav:#1f3a28;--live:#ff6b64;--z1:#5aa2f5;--z2:#f3ab3c;--z3:#3fc4b3;--z4:#ff6b64}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--brand);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.in,main{max-width:680px;margin:0 auto}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:20px;margin:0}
+.marke{display:flex;align-items:center;gap:12px;min-width:0}
+.marke img{width:110px;height:40px;object-fit:cover;margin-left:-10px;flex:none}
+h2{font-size:17px;margin:0}
+h3{font-size:13px;color:var(--muted);margin:16px 0 4px;font-weight:600}
+main{padding:12px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--z1);outline-offset:2px}
+#ton{background:transparent;border:1px solid #ffffff80;border-radius:20px;padding:8px 14px;color:#fff;font-size:14px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.chips{display:flex;gap:8px;margin-bottom:12px}
+.chips button{flex:1;padding:10px 4px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.tag{display:flex;gap:8px;margin-bottom:12px}
+.tag button,.tag select{height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px}
+.tag button{width:48px;font-size:20px}.tag button:disabled{opacity:.35}
+.tag select{flex:1;min-width:0;padding:0 10px}
+details,.spiel{border-top:1px solid var(--line)}
+h3+details{border-top:0}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.row{display:grid;grid-template-columns:1fr 66px 1fr;gap:8px;align-items:center;padding:10px 6px;border-radius:8px}
+.row.fav{background:var(--fav)}
+.t{display:flex;align-items:center;gap:8px;min-width:0}
+.t span{overflow-wrap:anywhere}
+.t.h{justify-content:flex-end;text-align:right}
+.t img,td img{width:22px;height:22px;object-fit:contain;flex:none}
+.s{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.s small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.s.live,.s.live small{color:var(--live)}
+.meta{font-size:12px;color:var(--muted);padding:8px 6px 0}
+ul{list-style:none;margin:0;padding:2px 6px 12px;font-size:14px}
+li{padding:2px 0}
+.kopf{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kopf .t img{width:32px;height:32px}
+.platz{font-size:14px;color:var(--muted);text-align:right}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{font-size:12px;color:var(--muted);font-weight:600}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+td:first-child{border-left:4px solid transparent;width:36px}
+tr.fav{background:var(--fav);font-weight:600}
+.z1 td:first-child{border-left-color:var(--z1)}.z2 td:first-child{border-left-color:var(--z2)}.z3 td:first-child{border-left-color:var(--z3)}.z4 td:first-child{border-left-color:var(--z4)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin-top:12px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.note{font-size:13px;color:var(--muted);margin:8px 4px}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:flex}
+nav button{flex:1;height:60px;border:0;border-top:3px solid transparent;background:none;color:var(--muted);font-size:15px}
+nav button[aria-current=page]{color:var(--text);font-weight:700;border-top-color:#2e9d57}
+#tor{position:fixed;inset:12px 12px auto;max-width:656px;margin:auto;background:#c8102e;color:#fff;border-radius:14px;padding:18px;box-shadow:0 8px 30px #0006;font-size:18px;font-weight:700;text-align:center;z-index:9;border:0;width:calc(100% - 24px);white-space:pre-line}
+#tor[hidden]{display:none}
+@media(max-width:430px){.row{grid-template-columns:1fr 50px 1fr;gap:6px;padding:10px 2px;font-size:14px}.row .t{gap:6px}.s{font-size:16px}}
+@media(max-width:380px){.opt{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="marke"><img src="icon.svg" alt="Logo UW"><h1>Meine Tore</h1></div><button id="ton"></button></div></header>
+<div role="alert"><button id="tor" hidden></button></div>
+<main id="main"><p class="note">Spiele werden geladen …</p></main>
+<nav aria-label="Bereiche"><div class="in">
+<button data-view="teams">Meine Teams</button><button data-view="spiele">Spieltage</button><button data-view="tabelle">Tabellen</button>
+</div></nav>
+<script>
+'use strict';
+const API='https://api.openligadb.de/getmatchdata/';
+const FAVS=[{id:40,name:'FC Bayern München'},{id:177,name:'Dynamo Dresden'}];
+const LIGEN={
+  bl1:{name:'1. Liga',lang:'1. Bundesliga',runden:34,zonen:[[1,4,1,'Champions League'],[5,6,3,'Europa'],[16,16,2,'Relegation'],[17,18,4,'Abstieg']]},
+  bl2:{name:'2. Liga',lang:'2. Bundesliga',runden:34,zonen:[[1,2,1,'Aufstieg'],[3,3,3,'Relegation nach oben'],[16,16,2,'Relegation'],[17,18,4,'Abstieg']]},
+  ucl:{name:'Champions L.',lang:'Champions League',runden:8,zonen:[[1,8,1,'Achtelfinale'],[9,24,3,'Playoffs'],[25,36,4,'Ausgeschieden']]}
+};
+const jetzt=new Date(), SAISON=jetzt.getMonth()>=6?jetzt.getFullYear():jetzt.getFullYear()-1;
+const daten={}, fehler={};
+let view='teams', liga='bl1', runde={}, geladen=0, ton=false, audio=null, torTimer;
+try{ton=localStorage.getItem('ton')==='1'}catch(e){}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const istFav=id=>FAVS.some(f=>f.id===id);
+const hatFav=m=>istFav(m.team1.teamId)||istFav(m.team2.teamId);
+const start=m=>Date.parse(m.matchDateTimeUTC);
+const live=m=>!m.matchIsFinished&&Date.now()>=start(m)&&Date.now()<start(m)+3.5*36e5;
+const fmt=(m,o)=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',...o}).format(start(m));
+
+function stand(m){
+  if(!m.matchIsFinished&&Date.now()<start(m))return null;
+  const res=(m.matchResults||[]).filter(r=>r.resultTypeKind!=='HalfTime'&&r.resultName!=='Halbzeit').sort((a,b)=>a.resultOrderID-b.resultOrderID).pop();
+  const r=res?[res.pointsTeam1,res.pointsTeam2]:null;
+  if(m.matchIsFinished&&r)return r;
+  let best=r;
+  for(const g of m.goals||[])if(!best||g.scoreTeam1+g.scoreTeam2>best[0]+best[1])best=[g.scoreTeam1,g.scoreTeam2];
+  return best||(live(m)?[0,0]:null);
+}
+
+async function hole(pfad){
+  const r=await fetch(API+pfad,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
+}
+function uebernehmen(l,neu){
+  const alt=new Map((daten[l]||[]).map(m=>[m.matchID,m]));
+  for(const m of neu){const a=alt.get(m.matchID);if(a)pruefeTor(a,m);alt.set(m.matchID,m)}
+  daten[l]=[...alt.values()].sort((a,b)=>start(a)-start(b)||a.matchID-b.matchID);
+}
+function pruefeTor(a,m){
+  if(!hatFav(m)||Date.now()>start(m)+4*36e5)return;
+  const n=stand(m);if(!n)return;
+  const v=stand(a)||[0,0];
+  [m.team1,m.team2].forEach((t,i)=>{
+    if(istFav(t.teamId)&&n[i]>v[i]){
+      const g=(m.goals||[]).find(g=>g.scoreTeam1===n[0]&&g.scoreTeam2===n[1]);
+      torSignal(`TOR für ${t.teamName}!\n${m.team1.shortName||m.team1.teamName} ${n[0]}:${n[1]} ${m.team2.shortName||m.team2.teamName}`+(g&&g.goalGetterName?`\n${g.matchMinute?g.matchMinute+'. ':''}${g.goalGetterName}`:''));
+    }
+  });
+}
+async function allesLaden(){
+  geladen=Date.now();
+  await Promise.all(Object.keys(LIGEN).map(async l=>{
+    try{uebernehmen(l,await hole(`${l}/${SAISON}`));fehler[l]=false}catch(e){fehler[l]=true}
+  }));
+  zeichne();
+}
+async function takt(){
+  if(Date.now()-geladen>6e5)return allesLaden();
+  let neu=false;
+  for(const l in LIGEN){
+    const runden=new Set((daten[l]||[]).filter(live).map(m=>m.group.groupOrderID));
+    for(const r of runden){try{uebernehmen(l,await hole(`${l}/${SAISON}/${r}`));fehler[l]=false}catch(e){fehler[l]=true}neu=true}
+  }
+  if(neu)zeichne();
+}
+
+function klang(){
+  if(!audio)return;
+  audio.resume();
+  [523,659,784,1047].forEach((f,i)=>{
+    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.16;
+    o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.5);
+  });
+}
+function torSignal(text){
+  $('tor').textContent=text;$('tor').hidden=false;clearTimeout(torTimer);torTimer=setTimeout(()=>$('tor').hidden=true,15000);
+  if(ton)klang();
+  if(navigator.vibrate)navigator.vibrate([300,120,300,120,600]);
+}
+function tonText(){$('ton').textContent=ton?'Ton: an':'Ton: aus';$('ton').setAttribute('aria-pressed',ton)}
+function audioAn(){if(ton&&!audio)audio=new (window.AudioContext||window.webkitAudioContext)()}
+
+const logo=t=>t.teamIconUrl&&/^https:/.test(t.teamIconUrl)?`<img src="${esc(t.teamIconUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:'';
+const kurz=t=>esc(t.shortName||t.teamName);
+function spiel(m,mitLiga){
+  const s=stand(m),lv=live(m);
+  const mitte=s?`${s[0]}:${s[1]}<small>${lv?'LIVE':m.matchIsFinished?'Ende':'offen'}</small>`:`${fmt(m,{hour:'2-digit',minute:'2-digit'})}<small>Uhr</small>`;
+  const row=`<div class="row${!mitLiga&&hatFav(m)?' fav':''}"><div class="t h"><span>${kurz(m.team1)}</span>${logo(m.team1)}</div><div class="s${lv?' live':''}">${mitte}</div><div class="t">${logo(m.team2)}<span>${kurz(m.team2)}</span></div></div>`;
+  const meta=mitLiga?`<div class="meta">${esc(fmt(m,{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}))} · ${LIGEN[mitLiga].lang}</div>`:'';
+  const tore=(m.goals||[]).slice().sort((a,b)=>(a.scoreTeam1+a.scoreTeam2)-(b.scoreTeam1+b.scoreTeam2));
+  if(!s||!tore.length)return `<div class="spiel">${meta}${row}</div>`;
+  return `<details data-id="${m.matchID}"><summary>${meta}${row}</summary><ul>${tore.map(g=>`<li><b>${g.scoreTeam1}:${g.scoreTeam2}</b> ${g.matchMinute?g.matchMinute+'. ':''}${esc(g.goalGetterName||'Torschütze unbekannt')}${g.isPenalty?' (Elfmeter)':''}${g.isOwnGoal?' (Eigentor)':''}</li>`).join('')}</ul></details>`;
+}
+function tabelle(l){
+  const T=new Map();
+  for(const m of daten[l]||[]){
+    if(m.group.groupOrderID>LIGEN[l].runden)continue;
+    for(const t of [m.team1,m.team2])if(!T.has(t.teamId))T.set(t.teamId,{t,sp:0,s:0,u:0,n:0,tp:0,tm:0,p:0,aw:0});
+    const s=stand(m);if(!s||!(m.matchIsFinished||live(m)))continue;
+    [[m.team1,s[0],s[1]],[m.team2,s[1],s[0]]].forEach(([t,a,b],i)=>{const e=T.get(t.teamId);e.sp++;e.tp+=a;e.tm+=b;if(i)e.aw+=a;if(a>b){e.s++;e.p+=3}else if(a===b){e.u++;e.p++}else e.n++});
+  }
+  return [...T.values()].sort((a,b)=>b.p-a.p||(b.tp-b.tm)-(a.tp-a.tm)||b.tp-a.tp||b.aw-a.aw||a.t.teamName.localeCompare(b.t.teamName,'de'));
+}
+function aktuelleRunde(l){
+  const ms=daten[l]||[];
+  const lv=ms.find(live);if(lv)return lv.group.groupOrderID;
+  // letzter Spieltag bleibt stehen, bis der naechste weniger als 3 Tage entfernt ist
+  const next=ms.find(m=>start(m)>Date.now()),last=ms.filter(m=>start(m)<=Date.now()).pop();
+  if(!last)return next?next.group.groupOrderID:1;
+  return next&&start(next)-Date.now()<3*864e5?next.group.groupOrderID:last.group.groupOrderID;
+}
+const chips=()=>`<div class="chips">${Object.keys(LIGEN).map(l=>`<button data-liga="${l}" aria-pressed="${l===liga}">${LIGEN[l].name}</button>`).join('')}</div>`;
+
+function vTeams(){
+  return FAVS.map(f=>{
+    const ms=[];let team=null,pl=[];
+    for(const l in LIGEN){
+      const eigene=(daten[l]||[]).filter(m=>m.team1.teamId===f.id||m.team2.teamId===f.id);
+      if(!eigene.length)continue;
+      eigene.forEach(m=>ms.push([m,l]));
+      team=team||(eigene[0].team1.teamId===f.id?eigene[0].team1:eigene[0].team2);
+      const tab=tabelle(l),i=tab.findIndex(e=>e.t.teamId===f.id);
+      pl.push(`${LIGEN[l].name}: Platz ${i+1}, ${tab[i].p} Pkt.`);
+    }
+    ms.sort((a,b)=>start(a[0])-start(b[0]));
+    const lv=ms.filter(([m])=>live(m)),alt=ms.filter(([m])=>!live(m)&&start(m)<=Date.now()).slice(-3).reverse(),neu=ms.filter(([m])=>start(m)>Date.now()).slice(0,3);
+    const block=(t,a)=>a.length?`<h3>${t}</h3>${a.map(([m,l])=>spiel(m,l)).join('')}`:'';
+    return `<section class="card"><div class="kopf"><div class="t">${team?logo(team):''}<h2>${esc(f.name)}</h2></div><div class="platz">${pl.join('<br>')}</div></div>${block('Läuft gerade',lv)}${block('Nächste Spiele',neu)}${block('Letzte Spiele',alt)}${ms.length?'':'<p class="note">Keine Spiele gefunden.</p>'}</section>`;
+  }).join('');
+}
+function vSpiele(){
+  const ms=daten[liga]||[],R=new Map();
+  ms.forEach(m=>R.set(m.group.groupOrderID,m.group.groupName));
+  const ids=[...R.keys()].sort((a,b)=>a-b),r=runde[liga]??aktuelleRunde(liga),i=ids.indexOf(r);
+  const heute=ms.filter(m=>m.group.groupOrderID===r);
+  let html=chips()+`<div class="tag"><button data-runde="${ids[i-1]??''}" aria-label="Vorheriger Spieltag" ${i<=0?'disabled':''}>‹</button><select id="rs" aria-label="Spieltag">${ids.map(x=>`<option value="${x}" ${x===r?'selected':''}>${esc(R.get(x).replace(/^(\d+)\.\s*/,'$1. '))}</option>`).join('')}</select><button data-runde="${ids[i+1]??''}" aria-label="Nächster Spieltag" ${i>=ids.length-1?'disabled':''}>›</button></div><section class="card">`;
+  let tag='';
+  for(const m of heute){const d=fmt(m,{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(d!==tag){html+=`<h3>${d}</h3>`;tag=d}html+=spiel(m)}
+  html+='</section>';
+  if(liga!=='ucl'&&r<LIGEN[liga].runden-1&&heute.length>1&&start(heute[0])>Date.now()&&heute.every(m=>start(m)===start(heute[0])))html+='<p class="note">Die genauen Anstoßzeiten sind vermutlich noch nicht festgelegt.</p>';
+  return html+'<p class="note">Spiel antippen, um die Torschützen zu sehen.</p>';
+}
+function vTabelle(){
+  const L=LIGEN[liga],tab=tabelle(liga);
+  return chips()+`<section class="card"><table><thead><tr><th>Pl.</th><th>Verein</th><th>Sp.</th><th class="opt">S-U-N</th><th>Diff.</th><th>Pkt.</th></tr></thead><tbody>${tab.map((e,i)=>{const z=L.zonen.find(z=>i+1>=z[0]&&i+1<=z[1]),d=e.tp-e.tm;return `<tr class="${z?'z'+z[2]:''}${istFav(e.t.teamId)?' fav':''}"><td>${i+1}</td><td><div class="t">${logo(e.t)}<span>${kurz(e.t)}</span></div></td><td>${e.sp}</td><td class="opt">${e.s}-${e.u}-${e.n}</td><td>${d>0?'+':''}${d}</td><td><b>${e.p}</b></td></tr>`}).join('')}</tbody></table><div class="leg">${L.zonen.map(z=>`<span><i style="background:var(--z${z[2]})"></i>${z[3]}</span>`).join('')}</div></section><p class="note">Laufende Spiele sind eingerechnet.</p>`;
+}
+function zeichne(){
+  const offen=new Set([...document.querySelectorAll('details[open]')].map(d=>d.dataset.id));
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.view===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const kaputt=Object.keys(LIGEN).filter(l=>fehler[l]);
+  const warn=kaputt.length?`<p class="note" role="status">Keine aktuellen Daten für: ${kaputt.map(l=>LIGEN[l].lang).join(', ')}. Neuer Versuch folgt automatisch.</p>`:'';
+  $('main').innerHTML=warn+({teams:vTeams,spiele:vSpiele,tabelle:vTabelle})[view]()+`<p class="note">Stand ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr · Daten: OpenLigaDB</p>`;
+  document.querySelectorAll('details').forEach(d=>{if(offen.has(d.dataset.id))d.open=true});
+}
+document.addEventListener('click',e=>{
+  audioAn();
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='ton'){ton=!ton;try{localStorage.setItem('ton',ton?'1':'0')}catch(x){}tonText();if(ton){audioAn();klang()}return}
+  if(b.id==='tor'){b.hidden=true;return}
+  if(b.dataset.view){view=b.dataset.view;scrollTo(0,0)}
+  else if(b.dataset.liga)liga=b.dataset.liga;
+  else if(b.dataset.runde)runde[liga]=+b.dataset.runde;
+  else return;
+  if(geladen)zeichne();
+});
+document.addEventListener('change',e=>{if(e.target.id==='rs'){runde[liga]=+e.target.value;zeichne()}});
+let laeuft=false;
+async function sicherTakt(){if(laeuft)return;laeuft=true;try{await takt()}finally{laeuft=false}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sicherTakt()});
+tonText();
+sicherTakt();
+setInterval(sicherTakt,30000);
+</script>
+</body>
+</html>
